@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>THE UNIVERSE — An Interstellar Voyage</title>
+<meta name="description" content="A cinematic journey through the birth of galaxies, the heart of a black hole, and the edge of human imagination." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;1,300&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ PERSISTENT COSMIC CANVAS ============ -->
+<canvas id="cosmos-canvas"></canvas>
+<div id="lensing-overlay"></div>
+<div id="vignette"></div>
+<div id="grain"></div>
+
+<!-- ============ AMBIENT AUDIO ============ -->
+<button id="audio-toggle" class="glass-pill" aria-label="Toggle ambient sound">
+  <svg id="audio-icon-on" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3z"/><path fill="currentColor" d="M16.5 12c0-1.77-1-3.29-2.5-4.03v8.06c1.5-.74 2.5-2.26 2.5-4.03z" opacity="0.9"/></svg>
+  <svg id="audio-icon-off" viewBox="0 0 24 24" width="18" height="18" style="display:none"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3z"/><line x1="16" y1="9" x2="22" y2="15" stroke="currentColor" stroke-width="1.6"/><line x1="22" y1="9" x2="16" y2="15" stroke="currentColor" stroke-width="1.6"/></svg>
+  <span class="audio-label">SOUND</span>
+</button>
+
+<!-- ============ FLOATING ORBIT NAVIGATION ============ -->
+<nav id="orbit-nav" aria-label="Voyage chapters">
+  <div class="orbit-core">
+    <span class="orbit-progress-label" id="orbit-progress-label">00</span>
+  </div>
+  <button class="orbit-toggle" id="orbit-toggle" aria-label="Open chapter map">
+    <span class="orbit-dot"></span>
+  </button>
+  <ul class="orbit-menu" id="orbit-menu">
+    <li><a href="#section-birth" data-idx="01"><span class="o-num">01</span><span class="o-name">Genesis</span></a></li>
+    <li><a href="#section-galaxies" data-idx="02"><span class="o-num">02</span><span class="o-name">Galaxies</span></a></li>
+    <li><a href="#section-nebulae" data-idx="03"><span class="o-num">03</span><span class="o-name">Nebulae</span></a></li>
+    <li><a href="#section-blackhole" data-idx="04"><span class="o-num">04</span><span class="o-name">The Event Horizon</span></a></li>
+    <li><a href="#section-exoplanets" data-idx="05"><span class="o-num">05</span><span class="o-name">Exoplanets</span></a></li>
+    <li><a href="#section-darkmatter" data-idx="06"><span class="o-num">06</span><span class="o-name">Dark Matter</span></a></li>
+    <li><a href="#section-future" data-idx="07"><span class="o-num">07</span><span class="o-name">What Comes Next</span></a></li>
+  </ul>
+</nav>
+
+<!-- ============ INTRO ============ -->
+<section id="intro">
+  <div class="intro-stars" id="intro-stars"></div>
+  <div class="intro-content">
+    <p class="kicker">A VOYAGE IN SEVEN CHAPTERS</p>
+    <h1 class="title-mega">THE UNIVERSE</h1>
+    <p class="intro-sub">
+      Every star has a story.<br>
+      Every galaxy hides a mystery.<br>
+      Every black hole bends reality.
+    </p>
+    <button class="btn-begin" id="btn-begin">
+      <span>Begin the Journey</span>
+      <svg viewBox="0 0 24 24" width="14" height="14"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M12 4v15M5 12l7 7 7-7"/></svg>
+    </button>
+  </div>
+  <div class="scroll-hint">
+    <span>scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ============ MAIN NARRATIVE ============ -->
+<main id="voyage">
+
+  <!-- ---------- 01 GENESIS ---------- -->
+  <section class="chapter" id="section-birth">
+    <div class="chapter-inner">
+      <p class="eyebrow mono">CHAPTER ONE — 13.8 BILLION YEARS AGO</p>
+      <h2 class="chapter-title">In the beginning,<br>there was <em>light</em>.</h2>
+      <p class="chapter-body">
+        In a single instant smaller than a heartbeat, space itself began to exist —
+        and has been expanding ever since. Matter condensed from pure energy.
+        The first atoms formed in the cooling afterglow. Three hundred million years
+        later, gravity pulled hydrogen into knots dense enough to ignite, and the
+        first stars opened their eyes on the dark.
+      </p>
+      <div class="timeline-strip">
+        <div class="t-mark" style="--p:2%"><span class="t-dot"></span><span class="t-label">10⁻³⁶s<br>Inflation</span></div>
+        <div class="t-mark" style="--p:18%"><span class="t-dot"></span><span class="t-label">3 min<br>First nuclei</span></div>
+        <div class="t-mark" style="--p:46%"><span class="t-dot"></span><span class="t-label">380,000 yrs<br>Light escapes</span></div>
+        <div class="t-mark" style="--p:78%"><span class="t-dot"></span><span class="t-label">300M yrs<br>First stars</span></div>
+        <div class="t-mark" style="--p:100%"><span class="t-dot"></span><span class="t-label">Today<br>13.8B yrs</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- 02 GALAXIES ---------- -->
+  <section class="chapter chapter-right" id="section-galaxies">
+    <div class="chapter-inner">
+      <p class="eyebrow mono">CHAPTER TWO — ISLANDS OF LIGHT</p>
+      <h2 class="chapter-title">Two trillion<br><em>galaxies</em>, and counting.</h2>
+      <p class="chapter-body">
+        Each one a hundred billion suns, held together by gravity and spinning
+        slowly enough that a single rotation takes longer than civilizations live.
+        Spiral arms cradle nurseries of new stars. At the center of almost every
+        one, something far stranger waits.
+      </p>
+      <div class="galaxy-types" id="galaxy-types">
+        <button class="gtype active" data-type="spiral">Spiral</button>
+        <button class="gtype" data-type="elliptical">Elliptical</button>
+        <button class="gtype" data-type="irregular">Irregular</button>
+        <p class="gtype-fact" id="gtype-fact">Our Milky Way is a barred spiral, roughly 100,000 light-years across, completing one rotation every 230 million years.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- 03 NEBULAE ---------- -->
+  <section class="chapter" id="section-nebulae">
+    <div class="chapter-inner">
+      <p class="eyebrow mono">CHAPTER THREE — STELLAR NURSERIES</p>
+      <h2 class="chapter-title">Clouds that <em>give birth</em><br>to stars.</h2>
+      <p class="chapter-body">
+        Vast drifts of hydrogen, dust, and helium — some stretching hundreds of
+        light-years — collapse under their own gravity until their cores ignite.
+        Move your cursor across the cloud below; even light touches ripple
+        through gas this thin.
+      </p>
+      <p class="hint-text mono">→ move your cursor over the nebula</p>
+    </div>
+  </section>
+
+  <!-- ---------- 04 BLACK HOLE (centerpiece) ---------- -->
+  <section class="chapter chapter-centerpiece" id="section-blackhole">
+    <div class="chapter-inner centerpiece-inner">
+      <p class="eyebrow mono">CHAPTER FOUR — THE EVENT HORIZON</p>
+      <h2 class="chapter-title bh-title">Where light<br>cannot <em>escape</em>.</h2>
+      <p class="chapter-body bh-body">
+        Keep scrolling. Gravity here is strong enough to bend starlight around
+        itself. Beyond a certain point — the event horizon — there is no
+        outward, only inward. Not even light is fast enough to leave.
+      </p>
+      <p class="bh-readout mono" id="bh-readout">DISTANCE TO HORIZON: 100%</p>
+    </div>
+  </section>
+
+  <!-- ---------- 05 EXOPLANETS ---------- -->
+  <section class="chapter" id="section-exoplanets">
+    <div class="chapter-inner">
+      <p class="eyebrow mono">CHAPTER FIVE — DISTANT WORLDS</p>
+      <h2 class="chapter-title">Five thousand<br><em>worlds</em>, confirmed.</h2>
+      <p class="chapter-body">
+        Some are scorched gas giants closer to their star than Mercury is to
+        the Sun. Others are frozen oceans beneath miles of ice. A handful sit
+        in the narrow, fragile band where liquid water — and perhaps something
+        more — could exist.
+      </p>
+      <div class="planet-cards" id="planet-cards">
+        <div class="pcard" data-planet="terra">
+          <div class="pcard-orb pcard-terra"></div>
+          <h3>Terran</h3>
+          <p class="pcard-fact">Rocky, temperate, possibly oceaned. Earth is the only confirmed example — so far.</p>
+        </div>
+        <div class="pcard" data-planet="lava">
+          <div class="pcard-orb pcard-lava"></div>
+          <h3>Lava World</h3>
+          <p class="pcard-fact">Surface temperatures exceed 2,000°C. Entire hemispheres are molten rock.</p>
+        </div>
+        <div class="pcard" data-planet="ice">
+          <div class="pcard-orb pcard-ice"></div>
+          <h3>Ice Giant</h3>
+          <p class="pcard-fact">Atmospheres of methane and ammonia, hiding cores under crushing pressure.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- 06 DARK MATTER ---------- -->
+  <section class="chapter chapter-dark" id="section-darkmatter">
+    <div class="chapter-inner">
+      <p class="eyebrow mono">CHAPTER SIX — THE INVISIBLE MAJORITY</p>
+      <h2 class="chapter-title">85% of all matter<br>is <em>invisible</em>.</h2>
+      <p class="chapter-body chapter-body-dim">
+        We have never seen it directly. We infer it only from what it does —
+        galaxies spinning faster than visible matter should allow, light bending
+        around nothing we can see. It does not shine. It does not collide.
+        It only pulls.
+      </p>
+      <div class="dm-field" id="dm-field" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ---------- 07 FUTURE ---------- -->
+  <section class="chapter chapter-future" id="section-future">
+    <div class="chapter-inner">
+      <p class="eyebrow mono">CHAPTER SEVEN — WHAT COMES NEXT</p>
+      <h2 class="chapter-title">We were always<br>going to <em>leave</em>.</h2>
+      <p class="chapter-body">
+        Orbital stations. Lunar footholds. The first rust-red colonies on Mars.
+        Generation ships, sleeping centuries to reach a star with no name yet —
+        only a catalogue number, until someone lands.
+      </p>
+    </div>
+  </section>
+
+  <!-- ---------- FINAL SCENE ---------- -->
+  <section class="chapter chapter-final" id="section-final">
+    <div class="chapter-inner final-inner">
+      <p class="final-quote">
+        Somewhere in the silence between the stars, humanity continues to ask
+        the oldest question:<br><span class="final-quote-em">What lies beyond?</span>
+      </p>
+      <p class="final-quote final-quote-2">
+        The universe is not only stranger than we imagine —<br>
+        <span class="final-quote-em">it is stranger than we can imagine.</span>
+      </p>
+      <button class="btn-begin" id="btn-restart">
+        <span>Begin Again</span>
+      </button>
+    </div>
+  </section>
+
+</main>
+
+<script src="cosmos-engine.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
